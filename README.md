@@ -8,4 +8,5 @@ Run locally from this folder: `python3 -m http.server 8761`, then open http://12
 - The round logo is a vector trace of the center panel of the 2017 Rudspice label. Only the RUD / SPICE / tagline panel is used. No label side panels appear anywhere.
 - "Get notified" opens an email to rudspice@gmail.com. There is no checkout or signup backend yet.
 - "Send us feedback" opens an email to rudnick+rudspice@mail.grokbot.com with the subject "Rudspice".
-- `/product/` and `/press/` redirect to the matching section of the home page so old links keep working.
+- `/product/`, `/products/`, `/shop/`, `/press/`, `/in-the-press/` and `/rudsauce/` redirect to the matching section of the home page so old links keep working.
+- `robots.txt`, `sitemap.xml` and `llms.txt` are for search engines and AI crawlers. An IndexNow key file sits at the site root.
