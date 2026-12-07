@@ -1,188 +1,109 @@
 (function () {
-  var header = document.querySelector("[data-header]");
-  var nav = document.querySelector("[data-nav]");
-  var indicator = document.querySelector("[data-indicator]");
-  var menu = document.querySelector("[data-menu]");
-  var openButton = document.querySelector("[data-menu-button]");
-  var closeButton = document.querySelector("[data-menu-close]");
+  var root = document.documentElement;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var easeTimer = 0;
 
+  // Header turns solid after the hero logo scrolls away.
+  var bar = document.querySelector("[data-bar]");
+  var heroLogo = document.querySelector(".hero-logo");
   function onScroll() {
-    if (!header) return;
-    header.classList.toggle("is-compact", window.scrollY > 12);
+    var limit = heroLogo ? heroLogo.getBoundingClientRect().bottom : 40;
+    bar.classList.toggle("is-solid", limit < 70 || window.scrollY > window.innerHeight * 0.6);
   }
-
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  function navReady() {
-    return nav && indicator && nav.getClientRects().length > 0;
-  }
-
-  function place(link, animate) {
-    if (!navReady() || !link) return;
-    var navBox = nav.getBoundingClientRect();
-    var box = link.getBoundingClientRect();
-    var pad = 14;
-    var x = box.left - navBox.left + pad;
-    var width = Math.max(16, box.width - pad * 2);
-    indicator.style.transition = animate && !reduced ? "" : "none";
-    indicator.style.transform = "translateX(" + x + "px)";
-    indicator.style.width = width + "px";
-    if (!animate || reduced) {
-      indicator.getBoundingClientRect();
-      indicator.style.transition = "";
-    }
-  }
-
-  if (nav) {
-    var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
-    var current = links.filter(function (link) {
-      return link.getAttribute("aria-current") === "page";
-    })[0] || links[0];
-    var key = "rudspice-nav";
-    var prev = Number(window.sessionStorage.getItem(key));
-    var currentIndex = links.indexOf(current);
-    if (currentIndex > -1) window.sessionStorage.setItem(key, String(currentIndex));
-
-    function settle() {
-      if (!navReady()) return;
-      var from = links[prev];
-      if (!reduced && from && from !== current && prev > -1) {
-        place(from, false);
-        window.requestAnimationFrame(function () {
-          window.requestAnimationFrame(function () {
-            place(current, true);
-          });
-        });
-      } else {
-        place(current, false);
-      }
-    }
-
-    settle();
-    window.addEventListener("resize", function () {
-      place(current, false);
+  // Intro.
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      root.classList.add("is-in");
+      if (!reduced) setTimeout(function () { root.classList.add("is-idle"); }, 1400);
     });
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        place(current, false);
+  });
+
+  // Reveal on scroll.
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
       });
-    }
-
-    links.forEach(function (link) {
-      link.addEventListener("mouseenter", function () {
-        place(link, true);
-      });
-      link.addEventListener("focus", function () {
-        place(link, true);
-      });
-    });
-    nav.addEventListener("mouseleave", function () {
-      place(current, true);
-    });
-    nav.addEventListener("focusout", function (event) {
-      if (!nav.contains(event.relatedTarget)) place(current, true);
-    });
-  }
-
-  var lastFocus = null;
-
-  function tabbables() {
-    return Array.prototype.slice.call(
-      menu.querySelectorAll("a[href], button:not([disabled])")
-    );
-  }
-
-  function onMenuKey(event) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeMenu();
-      return;
-    }
-    if (event.key !== "Tab") return;
-    var items = tabbables();
-    if (!items.length) return;
-    var first = items[0];
-    var last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-
-  function openMenu() {
-    if (!menu || !openButton) return;
-    lastFocus = document.activeElement;
-    menu.hidden = false;
-    window.requestAnimationFrame(function () {
-      menu.classList.add("is-open");
-    });
-    openButton.setAttribute("aria-expanded", "true");
-    document.body.classList.add("menu-open");
-    document.addEventListener("keydown", onMenuKey);
-    if (closeButton) closeButton.focus();
-  }
-
-  function closeMenu() {
-    if (!menu || !openButton || menu.hidden) return;
-    menu.classList.remove("is-open");
-    openButton.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("menu-open");
-    document.removeEventListener("keydown", onMenuKey);
-    var finish = function () {
-      menu.hidden = true;
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    };
-    if (reduced) {
-      finish();
-      return;
-    }
-    window.clearTimeout(easeTimer);
-    easeTimer = window.setTimeout(finish, 280);
-  }
-
-  if (openButton) openButton.addEventListener("click", openMenu);
-  if (closeButton) closeButton.addEventListener("click", closeMenu);
-  if (menu) {
-    menu.addEventListener("click", function (event) {
-      if (event.target.closest("a")) closeMenu();
-    });
-  }
-
-  var nodes = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    nodes.forEach(function (node) {
-      node.classList.add("is-in");
-    });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
   } else {
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
-    );
-    nodes.forEach(function (node) {
-      observer.observe(node);
-    });
+    items.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  var form = document.querySelector("[data-notify]");
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var note = form.querySelector("[data-note]");
-      if (!note) return;
-      note.textContent = "Not sent. Email rudspice@gmail.com and ask to be added when ordering opens.";
-      note.focus();
-    });
+  // Gentle parallax on the spice band. Transform only, no layout work.
+  var band = document.querySelector("[data-parallax]");
+  if (band && !reduced) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = band.parentNode.parentNode.getBoundingClientRect();
+      var vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (r.top + r.height / 2 - vh / 2) / (vh + r.height);
+      band.style.transform = "translate3d(0," + (p * -9).toFixed(2) + "%,0)";
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
   }
+
+  // Shake the bottle: a short burst of spice dust.
+  var btn = document.querySelector("[data-shake]");
+  var canvas = document.querySelector("[data-dust]");
+  if (!btn || !canvas) return;
+  var ctx = canvas.getContext("2d");
+  var parts = [];
+  var running = false;
+  var colors = ["rgb(196,58,26)", "rgb(240,120,48)", "rgb(150,52,22)", "rgb(226,86,40)", "rgb(243,236,222)"];
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = canvas.getBoundingClientRect();
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function burst() {
+    size();
+    var c = canvas.getBoundingClientRect();
+    var b = btn.getBoundingClientRect();
+    var x = b.left - c.left + b.width / 2;
+    var y = b.top - c.top + b.height * 0.06;
+    for (var i = 0; i < 90; i++) {
+      var a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
+      var s = 2 + Math.random() * 5;
+      parts.push({ x: x + (Math.random() - 0.5) * b.width * 0.5, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: 0.8 + Math.random() * 2.2, life: 1, c: colors[(Math.random() * colors.length) | 0] });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+
+  function tick() {
+    var w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.vy += 0.16; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.life -= 0.012;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (parts.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, w, h); }
+  }
+
+  btn.addEventListener("click", function () {
+    if (reduced) return;
+    btn.classList.remove("is-shaking");
+    void btn.offsetWidth;
+    btn.classList.add("is-shaking");
+    setTimeout(burst, 120);
+  });
+  btn.addEventListener("animationend", function (e) {
+    if (e.animationName === "shake") btn.classList.remove("is-shaking");
+  });
 })();

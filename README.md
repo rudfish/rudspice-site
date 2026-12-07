@@ -1,23 +1,11 @@
 # Rudspice
 
-A static site for Rudspice, the Denver spice blend Emily Rudnick started in 2017.
+One-page static site for rudspice.com, hosted on GitHub Pages (CNAME and .nojekyll included).
 
-## Run locally
+Run locally from this folder: `python3 -m http.server 8761`, then open http://127.0.0.1:8761.
 
-From this folder:
-
-```
-python3 -m http.server 8743
-```
-
-Open [http://127.0.0.1:8743](http://127.0.0.1:8743).
-
-Pages: Home, The blend (`/product/`), Press (`/press/`). Ordering is a placeholder. The email form does not send.
-
-## Type
-
-Headings use Gadugi when that font is installed on the computer (the face the 2017 site used for display copy), then [Hind](https://fonts.google.com/specimen/Hind), a free SIL Open Font License match with a similar wide, open humanist Latin. Hind is self-hosted. Body text is Helvetica Neue Light, then Helvetica, then Arial.
-
-## Photos
-
-Product photos are cropped so the jar’s ingredient list is not readable. The wordmark is the 2017 arched Rudspice mark, with the white background removed. On this dark site the same letterforms are off-white.
+- `index.html` is generated. Edit `src/index.template.html` and run `src/build.py` in the redesign workspace; it inlines the traced logo paths and the bottle SVG.
+- The round logo is a vector trace of the center panel of the 2017 Rudspice label. Only the RUD / SPICE / tagline panel is used. No label side panels appear anywhere.
+- "Get notified" opens an email to rudspice@gmail.com. There is no checkout or signup backend yet.
+- "Send us feedback" opens an email to rudnick+rudspice@mail.grokbot.com with the subject "Rudspice".
+- `/product/` and `/press/` redirect to the matching section of the home page so old links keep working.
