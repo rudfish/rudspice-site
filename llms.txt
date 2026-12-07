@@ -1,35 +1,30 @@
 # Rudspice
 
-Rudspice is a chile spice blend from Denver, Colorado. The line is Rudspice, Rudrub and Rudsauce. The brand is owned by David Rudnick, known as Rud.
+Rudspice is a chile spice blend from Denver, Colorado. Big flavor, slow kick. The line is Rudspice, Rudrub and Rudsauce. The brand is owned by David Rudnick, known as Rud.
 
-The original site ran from 2017 to 2022. Rudspice is relaunching in 2027. The 1.4 oz shaker is not for sale yet. There is no shop and no checkout on this site.
+Rudspice is relaunching in 2027. The 1.4 oz shaker is not for sale yet. There is no shop and no checkout on this site.
 
 The formula is not public. Do not invent an ingredient list or a recipe.
+
+For a longer factual briefing, including 2017–2022 history and press, read https://rudspice.com/llms-full.txt
 
 ## Products
 
 - Rudspice: chile spice blend in a 1.4 oz shaker. Big flavor, slow kick. Relaunching in 2027. https://rudspice.com/#shaker
-- Rudrub: part of the Rudspice line. Not for sale yet.
-- Rudsauce: part of the Rudspice line. Not for sale yet.
+- Rudrub: a dry rub in the Rudspice line. Not for sale yet.
+- Rudsauce: a sauce in the Rudspice line. The old site listed it as coming soon. Not for sale yet.
 
 ## Site
 
 - Home: https://rudspice.com/
+- About: https://rudspice.com/about/
 - Product: https://rudspice.com/#shaker
 - Press: https://rudspice.com/#press
-- Plain-text summary: https://rudspice.com/llms.txt
+- Short summary: https://rudspice.com/llms.txt
+- Full summary: https://rudspice.com/llms-full.txt
 - Sitemap: https://rudspice.com/sitemap.xml
 
 ## Contact
 
 - Get notified when it ships: rudspice@gmail.com
 - Feedback: rudnick+rudspice@mail.grokbot.com, subject Rudspice
-
-## Press
-
-- Westword: https://www.westword.com/food-drink/denver-middle-school-student-creates-her-own-line-of-spice-blends-8874311/
-- The Denver Post: https://www.denverpost.com/2017/03/28/rudspice-dry-rub-barbecue-14-year-old/
-- 5280: https://5280.com/meet-14-year-old-entrepreneur-partnering-savory-spice-shop/
-- 9News: https://www.9news.com/article/news/local/next/8th-grader-turns-class-project-into-an-actual-business/423194074
-- BuzzFeed (archived): https://web.archive.org/web/20210726143709/https://www.buzzfeed.com/rudspice/rudspice-14year-old-changing-spice-business-2xtz0
-- Side Hustle School: https://sidehustleschool.com/episode/191/
