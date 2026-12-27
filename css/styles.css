@@ -238,3 +238,15 @@ a { color: inherit; }
 .facts .faq dd { margin: 6px 0 0; color: var(--muted); }
 .facts .faq dd a { color: var(--cream); }
 .facts-home { margin-top: 48px; }
+
+
+/* Local preview only: new jar photos and label artwork */
+.bottle-btn { width: 78%; }
+.bottle-photo { display: block; width: 100%; height: auto; }
+.bottle-small.bottle-photo { width: 72%; }
+.label-show { background: var(--cream); padding: 0 var(--pad) clamp(56px, 7vw, 96px); }
+.label-show img { display: block; width: min(920px, 100%); height: auto; margin: 0 auto; }
+@media (max-width: 760px) {
+  .bottle-btn { width: 86%; }
+  .bottle-small.bottle-photo { width: 68%; }
+}
